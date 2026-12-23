@@ -1259,9 +1259,13 @@ body.support-table-module #support-table-root{width:100%!important;box-sizing:bo
  .print-support-a3 .support-type-matrix tr {break-inside:avoid!important}
 }
 </style><style id="portal-initial-render-fix">
-/* Prevent the uninitialised panels from flashing before the first render. */
-body.portal-initializing main {visibility:hidden!important}
-body.portal-initializing {background:#f3f6fa}
+/* Keep the actual GRC header visible, but never reveal uninitialised or inactive modules. */
+body.portal-initializing main,body.portal-initializing main *{visibility:hidden!important}
+body.portal-initializing{background:#f3f6fa}
+body.portal-initializing header .toolbar{opacity:.65;pointer-events:none}
+#portal-startup-notice{display:none;padding:18px 28px;color:#52677c;font-size:13px;line-height:1.5}
+body.portal-initializing #portal-startup-notice{display:block}
+@media print{#portal-startup-notice{display:none!important}}
 </style><style id="improved-zone-tab-style">
 .iz-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:14px 0 22px}
 .iz-grid label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#17334f}
@@ -1429,20 +1433,20 @@ body.other-module.improved-zone-module main .content > .panel:not(:first-child):
 <style>
 /* Paired GRC result cards, contained within the original table column. */
 .grc-table-column{container-type:inline-size}
-.grc-summary-cards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px;max-width:100%;width:100%;margin-top:15px;align-items:stretch}
+.grc-summary-cards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px;max-width:100%;width:100%;margin-top:15px;align-items:start}
 @container (max-width:360px){.grc-summary-cards{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:620px){.grc-summary-cards{grid-template-columns:minmax(0,1fr)}}
 .grc-summary-cards .plastic-radius-results{margin:0;min-width:0;padding:10px 8px;display:grid;grid-template-rows:minmax(2.5em,auto) auto auto auto auto;align-content:start}
 .grc-summary-cards .plastic-radius-results h3{display:flex;align-items:center;justify-content:center;line-height:1.25;margin:0 0 6px;font-size:13px;overflow-wrap:normal}
-.grc-summary-cards .plastic-radius-results label{font-size:11.5px;line-height:1.25;min-width:0;margin:7px 0 4px;overflow-wrap:normal}
+.grc-summary-cards .plastic-radius-results label{font-size:11.5px;line-height:1.25;min-width:0;margin:5px 0 4px;overflow-wrap:normal;text-align:center;justify-content:center}
 .grc-summary-cards .plastic-radius-results input{min-width:0;width:100%;padding:7px 4px;font-size:12px;line-height:1.3}
 .grc-summary-cards .plastic-radius-results input::placeholder{font-size:11px;color:#748090}
 .grc-summary-cards .final-convergence-results{display:block;align-content:start}
 .analytical-movement-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px;row-gap:5px;align-items:end}
 .analytical-movement-grid .movement-field{display:grid;grid-template-rows:1fr auto;align-self:stretch;min-width:0}
-.grc-summary-cards .analytical-movement-grid label{display:flex;align-items:end;line-height:1.25;margin:5px 0 4px;white-space:normal;word-break:normal;overflow-wrap:normal;hyphens:none}
-.grc-summary-cards .model-movement-stack{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0}
-.grc-summary-cards .plastic-zone-summary{align-self:start}
+.grc-summary-cards .analytical-movement-grid label{display:flex;align-items:end;justify-content:center;text-align:center;min-height:2.5em;line-height:1.25;margin:5px 0 4px;white-space:normal;word-break:normal;overflow-wrap:normal;hyphens:none}
+.grc-summary-cards .plastic-zone-summary{display:block;align-self:start}
+.grc-summary-cards .plastic-zone-summary label{display:flex;align-items:end;justify-content:center;text-align:center;min-height:2.5em;white-space:normal;word-break:normal;hyphens:none}
 @media print{
  .print-grc-summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:7px 0 9px;break-inside:avoid}
  .print-grc-summary>div{border:1px solid #dce3eb;border-radius:5px;padding:7px 9px;background:#f8fafc}
@@ -1537,7 +1541,7 @@ body:not(.other-module) .grc-ground-heading-row{display:none}
  .print-page .grc-strength-value+.grc-strength-value{padding-left:4px}
 }
 </style>
-</head><body> class="portal-initializing"><header><h1>Ground Relaxation Factor | Beta Factor Assessment</h1><p>(Capturing 3D face support effect in 2D model)</p><div class="toolbar"><button id="grc-save" onclick="grcSave(false)">Save</button><button onclick="grcSave(true)">Save As… (.json)</button><button onclick="grcOpen()">Open saved project</button><button onclick="window.print()">Print / PDF</button><input id="file" type="file" accept=".json" hidden onchange="load(event)"></div></header><main><nav id="nav"></nav><section class="content"><div class="panel"><h2 id="heading"></h2><p class="muted" id="description"></p></div><div id="lattice-module" style="display:none"><iframe id="lattice-frame" title="Lattice Girder Design" style="width:100%;border:0;display:block;height:900px"></iframe></div><div id="improved-zone-tab" class="panel" style="display:none">
+<style>.grc-profile-column #meta-sketch{margin-bottom:12px;min-height:260px}.grc-profile-column #meta-sketch svg{height:100%!important;width:100%!important;max-height:none!important}.grc-profile-column #shape-factor-reference{margin-top:0!important}@media(max-width:800px){.grc-profile-column #meta-sketch{height:650px!important}}</style></head><body class="portal-initializing"><header><h1>Ground Relaxation Factor | Beta Factor Assessment</h1><p>(Capturing 3D face support effect in 2D model)</p><div class="toolbar" inert><button id="grc-save" onclick="grcSave(false)">Save</button><button onclick="grcSave(true)">Save As… (.json)</button><button onclick="grcOpen()">Open saved project</button><button onclick="window.print()">Print / PDF</button><input id="file" type="file" accept=".json" hidden onchange="load(event)"></div></header><div id="portal-startup-notice" role="status" aria-live="polite">Loading portal…</div><noscript><div class="notice">JavaScript is required to run this calculation portal. Enable JavaScript and reopen the file.</div></noscript><main aria-busy="true" inert><nav id="nav"></nav><section class="content"><div class="panel"><h2 id="heading"></h2><p class="muted" id="description"></p></div><div id="lattice-module" style="display:none"><iframe id="lattice-frame" title="Lattice Girder Design" style="width:100%;border:0;display:block;height:900px"></iframe></div><div id="improved-zone-tab" class="panel" style="display:none">
 <h3>Presupport Improved Zone Parameters for 2D FEM Model</h3>
 <div class="iz-grid">
 <label>Presupport Type<select data-iz="type"><option>Spiling bar</option><option>Canopy Tube</option></select></label>
@@ -2074,7 +2078,7 @@ function presupportPlasticZoneValues(){
 }
 function metaSketch(){
  const r=Math.max(.1,Number(state.ro)||5),cover=Math.max(0,Number(state.cover)||0),depth=cover+(tab===7?(state.presupportExcavationMode==='Top heading'?Math.max(0,Number(state.presupportHeight)||0):0.5*Math.max(0,Number(state.presupportHeight)||0)):r);
- const cx=270,cy=235,rad=78,groundY=55; let crownY=cy-rad;
+ const cx=270,rad=78,groundY=55; let cy=235, crownY=cy-rad;
  const circular=state.shape==='circular';
  const validRows=Array.isArray(currentGRCRows)?currentGRCRows:[];
  const maxRp=Math.max(r,...validRows.map(row=>Number(row.rp)).filter(Number.isFinite));
@@ -2084,7 +2088,7 @@ function metaSketch(){
  const shownRp=tab===7?(presupportZone.valid?presupportZone.rp:NaN):maxRp;
  // Offset follows the entire tunnel contour; scaled by equivalent radius and capped for sketch legibility.
  const plottedPlasticThickness=tab===7?Math.min(2,plasticThickness):plasticThickness;
- const halo=Math.min(62,rad*plottedPlasticThickness/(tab===7?Math.max(.1,presupportZone.r0):r));
+ const halo=tab===0?(plasticThickness>1e-8?30:0):Math.min(62,rad*plottedPlasticThickness/(tab===7?Math.max(.1,presupportZone.r0):r));
  const pts=[];
  if(tab===7||tab===0){
   const profile=[[6.3245553203368,-4],[6.5940706793629,-3.3490917128895],[6.7967948139626,-2.6743895176722],[6.9306743349884,-1.9827274608626],[6.994353179157,-1.281111375111],[6.9871863445904,-0.5766479172493],[6.9092464240283,0.123527414909],[6.7613228695374,0.8123225578992],[6.5449139961656,1.4827607179902],[6.2622118055357,2.1280510390033],[5.9160797830996,2.7416573867739],[5.5100238939457,3.3173645535381],[5.0481570709407,3.8493412116608],[4.5351575549057,4.33219897905],[3.9762215087988,4.7610469979827],[3.3770103858726,5.1315414745159],[2.7435935849151,5.4399296766978],[2.0823869734179,5.6830879459229],[1.4000879013683,5.8585533364145],[0.7036073639107,5.9645485623586],[0,6],[-0.7036073639107,5.9645485623586],[-1.4000879013683,5.8585533364145],[-2.0823869734179,5.6830879459229],[-2.7435935849151,5.4399296766978],[-3.3770103858726,5.1315414745159],[-3.9762215087988,4.7610469979827],[-4.5351575549057,4.33219897905],[-5.0481570709407,3.8493412116608],[-5.5100238939457,3.3173645535381],[-5.9160797830996,2.7416573867739],[-6.2622118055357,2.1280510390033],[-6.5449139961656,1.4827607179902],[-6.7613228695374,0.8123225578992],[-6.9092464240283,0.123527414909],[-6.9871863445904,-0.5766479172493],[-6.994353179157,-1.281111375111],[-6.9306743349884,-1.9827274608626],[-6.7967948139626,-2.6743895176722],[-6.5940706793629,-3.3490917128895],[-6.3245553203368,-4],[-5.7617388652945,-4.3702916309022],[-5.1773097823507,-4.7054347361453],[-4.5734603000322,-5.0041721738497],[-3.9524554939481,-5.2653833619773],[-3.3166247903554,-5.4880884817015],[-2.6683532283416,-5.6714521527672],[-2.0100725133997,-5.8147865670514],[-1.3442518959557,-5.9175540685732],[-0.6733889090617,-5.9793691702735],[0,-6],[1.3442518959557,-5.9175540685732],[2.0100725133997,-5.8147865670514],[2.6683532283416,-5.6714521527672],[3.3166247903554,-5.4880884817015],[3.9524554939481,-5.2653833619773],[4.5734603000322,-5.0041721738497],[5.1773097823507,-4.7054347361453],[5.7617388652945,-4.3702916309022],[6.3245553203368,-4]];
@@ -2119,7 +2123,18 @@ function metaSketch(){
  const signedArea=pts.reduce((sum,p,i)=>{let q=pts[(i+1)%pts.length];return sum+p[0]*q[1]-q[0]*p[1];},0);
  const sign=signedArea>=0?1:-1;
  const unit=(dx,dy)=>{let l=Math.hypot(dx,dy)||1;return [sign*dy/l,-sign*dx/l];};
- const outer=pts.map((p,i)=>{let prev=pts[(i+pts.length-1)%pts.length],next=pts[(i+1)%pts.length];let n1=unit(p[0]-prev[0],p[1]-prev[1]),n2=unit(next[0]-p[0],next[1]-p[1]);let mx=n1[0]+n2[0],my=n1[1]+n2[1],denom=Math.max(.45,1+n1[0]*n2[0]+n1[1]*n2[1]);return [p[0]+halo*mx*2/denom,p[1]+halo*my*2/denom];});
+ const outer=pts.map((p,i)=>{let prev=pts[(i+pts.length-1)%pts.length],next=pts[(i+1)%pts.length];let n1=unit(p[0]-prev[0],p[1]-prev[1]),n2=unit(next[0]-p[0],next[1]-p[1]);let mx=n1[0]+n2[0],my=n1[1]+n2[1],denom=Math.max(.45,1+n1[0]*n2[0]+n1[1]*n2[1]);return [p[0]+halo*mx*(tab===0?1:2)/denom,p[1]+halo*my*(tab===0?1:2)/denom];});
+ // Illustrative depth mapping: one displayed equivalent diameter clearance at either boundary.
+ if(tab===0){
+  const D=2*r, displayD=2*rad;
+  const topOffset=cy-Math.min(...pts.map(p=>p[1]));
+  const bottomOffset=Math.max(...pts.map(p=>p[1]))-cy;
+  const minCy=groundY+displayD+topOffset;
+  const maxCy=1015-displayD-bottomOffset;
+  const targetCy=Math.max(minCy,Math.min(maxCy,groundY+depth/D*displayD));
+  const shift=targetCy-cy;
+  pts.forEach(p=>p[1]+=shift); outer.forEach(p=>p[1]+=shift); cy=targetCy;
+ }
  const innerPath=pathOf(pts),outerPath=pathOf(outer);
  // Align the cover datum with the actual highest point of the plotted excavation contour.
  crownY=Math.min(...pts.map(p=>p[1]));
@@ -2255,7 +2270,8 @@ function metaSketch(){
  };
  const [x0,y0]=rayHit(pts,0);
  const [xp,yp]=rayHit(outer,-Math.PI/3);
- return `<svg viewBox="0 0 760 405" role="img" aria-label="${circular?'Circular':'Horseshoe'} tunnel with profile-following analytical plastic zone, pressure arrows, r0 and rp dimensions"><defs><pattern id="soilpattern" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M2 12l5-3m6-6l4 3" stroke="#b9a994" stroke-width=".8"/></pattern><clipPath id="presupport-bench-clip"><rect x="0" y="${cy}" width="760" height="405"/></clipPath><marker id="pressure-tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#bd4a3c"/></marker><marker id="r0-tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1d5a83"/></marker><marker id="radius-tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#9b541d"/></marker></defs><rect width="760" height="405" fill="#f5efe5"/><rect y="${groundY}" width="760" height="350" fill="url(#soilpattern)"/><g transform="translate(100 0)"><rect width="560" height="405" fill="#f5efe5"/><rect y="${groundY}" width="560" height="350" fill="url(#soilpattern)"/><path d="M0 ${groundY} H560" stroke="#755e40" stroke-width="3"/><text x="12" y="38" fill="#4d6278" font-size="14">Ground surface (GL)</text>${halo>.05?`<path d="${outerPath} ${innerPath}" fill="#efb45e" fill-opacity=".38" fill-rule="evenodd"/><path d="${outerPath}" fill="none" stroke="#d97732" stroke-width="2.4" stroke-dasharray="7 5"/>`:''}<path d="${innerPath}" fill="#f8fcff" stroke="#174e7a" stroke-width="4.5"/>${tab===7?``:`<circle cx="${cx}" cy="${cy}" r="3" fill="#194f79"/>`}${presupportMarks}${presupportDimensions}${presupportFaceDots}${tab===7&&halo>.05?`<text x="12" y="385" font-size="12" fill="#9d4d13">Plastic zone thickness = ${fmt(plasticThickness,3)} m</text><text x="12" y="400" font-size="11" fill="#9d4d13">(Presupport load influence zone)</text>`:''}${pressureArrows}<text x="${cx+13}" y="${topTip-7}" font-size="13" fill="#ad4437">${tab===7?'q₀':'σ₁'}</text>${tab===7?``:`<path d="M${cx} ${cy} L${x0} ${y0}" stroke="#1d5a83" stroke-width="1.8" marker-end="url(#r0-tip)"/>`}<text x="${cx+12}" y="${cy+18}" font-size="12" fill="#1d5a83">${tab===7?``:`r₀ = ${fmt(r)} m`}</text>${halo>.05?`<path d="M${cx} ${cy} L${xp} ${yp}" stroke="#a65d23" stroke-width="1.8" stroke-dasharray="3 3" marker-end="url(#radius-tip)"/><text x="${xp+9}" y="${yp-8}" font-size="12" font-weight="600" fill="#9d4d13">rₚ = ${fmt(shownRp,3)} m</text>`:''}${arrow(coverDimensionX,groundY,crownY,'#2d6592')}${arrow(depthDimensionX,groundY,depthReferenceY,'#b45b2e')}<path d="M${coverDimensionX} ${crownY} H${cx} M${depthDimensionX} ${depthReferenceY} H${sketchBounds.right+10}" stroke="#8091a2" stroke-dasharray="3 4"/><text x="${coverDimensionX+10}" y="${(groundY+crownY)/2}" font-size="12" fill="#24537c">Cover ${fmt(cover)} m</text><text x="${depthDimensionX+10}" y="${(groundY+depthReferenceY)/2}" font-size="12" fill="#a04c2d">Depth</text><text x="${depthDimensionX+10}" y="${(groundY+depthReferenceY)/2+16}" font-size="12" fill="#a04c2d">${fmt(depth)} m</text></g>${xyGeometryLabel}</svg>`;
+ const sketchHeight=tab===0?1050:405;
+ return `<svg viewBox="0 0 760 ${sketchHeight}" role="img" aria-label="${circular?'Circular':'Horseshoe'} tunnel with profile-following analytical plastic zone, pressure arrows, r0 and rp dimensions"><defs><pattern id="soilpattern" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M2 12l5-3m6-6l4 3" stroke="#b9a994" stroke-width=".8"/></pattern><clipPath id="presupport-bench-clip"><rect x="0" y="${cy}" width="760" height="405"/></clipPath><marker id="pressure-tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#bd4a3c"/></marker><marker id="r0-tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1d5a83"/></marker><marker id="radius-tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#9b541d"/></marker></defs><rect width="760" height="${sketchHeight}" fill="#f5efe5"/><rect y="${groundY}" width="760" height="${sketchHeight-groundY}" fill="url(#soilpattern)"/><g transform="translate(100 0)"><rect width="560" height="${sketchHeight}" fill="#f5efe5"/><rect y="${groundY}" width="560" height="${sketchHeight-groundY}" fill="url(#soilpattern)"/><path d="M0 ${groundY} H560" stroke="#755e40" stroke-width="3"/><text x="12" y="38" fill="#4d6278" font-size="14">Ground surface (GL)</text>${halo>.05?`<path d="${outerPath} ${innerPath}" fill="#efb45e" fill-opacity=".38" fill-rule="evenodd"/><path d="${outerPath}" fill="none" stroke="#d97732" stroke-width="2.4" stroke-dasharray="7 5"/>`:''}<path d="${innerPath}" fill="#f8fcff" stroke="#174e7a" stroke-width="4.5"/>${tab===7?``:`<circle cx="${cx}" cy="${cy}" r="3" fill="#194f79"/>`}${presupportMarks}${presupportDimensions}${presupportFaceDots}${tab===7&&halo>.05?`<text x="12" y="385" font-size="12" fill="#9d4d13">Plastic zone thickness = ${fmt(plasticThickness,3)} m</text><text x="12" y="400" font-size="11" fill="#9d4d13">(Presupport load influence zone)</text>`:''}${pressureArrows}<text x="${cx+13}" y="${topTip-7}" font-size="13" fill="#ad4437">${tab===7?'q₀':'σ₁'}</text>${tab===7?``:`<path d="M${cx} ${cy} L${x0} ${y0}" stroke="#1d5a83" stroke-width="1.8" marker-end="url(#r0-tip)"/>`}<text x="${cx+12}" y="${cy+18}" font-size="12" fill="#1d5a83">${tab===7?``:`r₀ = ${fmt(r)} m`}</text>${halo>.05?`<path d="M${cx} ${cy} L${xp} ${yp}" stroke="#a65d23" stroke-width="1.8" stroke-dasharray="3 3" marker-end="url(#radius-tip)"/><text x="${xp+9}" y="${yp-8}" font-size="12" font-weight="600" fill="#9d4d13">rₚ = ${fmt(shownRp,3)} m</text>`:''}${arrow(coverDimensionX,groundY,crownY,'#2d6592')}${arrow(depthDimensionX,groundY,depthReferenceY,'#b45b2e')}<path d="M${coverDimensionX} ${crownY} H${cx} M${depthDimensionX} ${depthReferenceY} H${sketchBounds.right+10}" stroke="#8091a2" stroke-dasharray="3 4"/><text x="${coverDimensionX+10}" y="${(groundY+crownY)/2}" font-size="12" fill="#24537c">Cover ${fmt(cover)} m</text><text x="${depthDimensionX+10}" y="${(groundY+depthReferenceY)/2}" font-size="12" fill="#a04c2d">Depth</text><text x="${depthDimensionX+10}" y="${(groundY+depthReferenceY)/2+16}" font-size="12" fill="#a04c2d">${fmt(depth)} m</text></g>${xyGeometryLabel}${tab===0?`<text x="380" y="1035" text-anchor="middle" font-size="12" fill="#64748b">Illustrative section — not to scale; plastic radius based on calculated results.</text>`:''}</svg>`;
 }
 
 const shapeProfiles=[
@@ -2811,7 +2827,12 @@ function positionTunnelXYCard(){
   if(reference)reference.insertAdjacentElement('afterend',card);
  }else if(tab===0){
   const groundInputs=document.getElementById('meta-inputs');
-  if(groundInputs)groundInputs.insertAdjacentElement('afterend',card);
+  if(groundInputs){
+   groundInputs.insertAdjacentElement('afterend',card);
+   const reference=document.getElementById('shape-factor-reference');
+   const sketch=document.getElementById('meta-sketch');
+   if(reference&&sketch){sketch.insertAdjacentElement('afterend',reference);reference.style.marginTop='0';const layout=sketch.closest('.meta-layout');if(layout)layout.classList.add('grc-bottom-aligned');const column=sketch.parentElement;column.classList.add('grc-profile-column');const align=()=>{const height=Math.max(260,card.getBoundingClientRect().bottom-sketch.getBoundingClientRect().top-reference.getBoundingClientRect().height-12);sketch.style.height=height+'px';};requestAnimationFrame(align);if(!sketch._alignmentObserver&&typeof ResizeObserver!=='undefined'){sketch._alignmentObserver=new ResizeObserver(align);sketch._alignmentObserver.observe(card);sketch._alignmentObserver.observe(reference);sketch._alignmentObserver.observe(groundInputs);}}
+  }
  }else{
   original.insertAdjacentElement('afterend',card);
  }
@@ -3403,11 +3424,10 @@ function renderPlasticRadiusResults(rows,ro){
  const val=Number.isFinite(maxRp)?maxRp.toFixed(4):'N/A';
  const conv=grcFinalConvergence(rows,ro);
  return `<div class="grc-summary-cards">
- <div class="plastic-radius-results plastic-zone-summary"><h3>Plastic Zone Radius</h3><label for="analytical-plastic-radius" title="Analytical Model — maximum calculated plastic zone radius (m)">Analytical — max. rₚ (m)</label><input id="analytical-plastic-radius" type="text" value="${val}" readonly aria-label="Analytical model maximum plastic zone radius in metres"><label for="numerical-plastic-radius">Numerical — rₚ (m)</label><input id="numerical-plastic-radius" type="number" step="any" min="0" placeholder="Enter rₚ (m)" aria-label="Numerical model plastic zone radius in metres" value="${escapeHtml(state.numericalPlasticRadius??'')}" oninput="state.numericalPlasticRadius=this.value;refreshFinalConvergence();refreshLDPChart()" /></div>
- <div class="model-movement-stack">
+ <div class="plastic-radius-results plastic-zone-summary"><h3>Plastic Zone Radius</h3><label for="analytical-plastic-radius" title="Analytical Model — maximum calculated plastic zone radius (m)">Analytical — max. rₚ (m)</label><input id="analytical-plastic-radius" type="text" value="${val}" readonly aria-label="Analytical model maximum plastic zone radius in metres"></div>
  ${renderModelMovementCard('Analytical Model',analyticalMovementFields(conv),'Face displacement uses the longitudinal displacement profile at X = 0. Final displacement is the maximum one-sided radial displacement. Convergence (%) = 100 × radial displacement / equivalent radius.')}
+ <div class="plastic-radius-results plastic-zone-summary"><h3>Plastic Zone Radius</h3><label for="numerical-plastic-radius">Numerical — rₚ (m)</label><input id="numerical-plastic-radius" type="number" step="any" min="0" placeholder="Enter rₚ (m)" aria-label="Numerical model plastic zone radius in metres" value="${escapeHtml(state.numericalPlasticRadius??'')}" oninput="state.numericalPlasticRadius=this.value;refreshFinalConvergence();refreshLDPChart()" /></div>
  ${renderModelMovementCard('Numerical Model',numericalMovementFields(conv),'Final displacement is the largest magnitude of the entered numerical GRC displacements. Face displacement is an LDP estimate requiring the entered numerical plastic radius (at least the equivalent tunnel radius). Convergence (%) = 100 × radial displacement / equivalent radius.')}
- </div>
  </div>`;
 }
 function renderConvergencePasteTable(){
@@ -4710,6 +4730,8 @@ function reset(){if(confirm('Reset inputs for this module only?')){
  if(tab===6)rockBoltInputs={...rockBoltDefaults};
  restoreTabWorkspace(tab);render();
 }}render();
+// Do not mark the startup render as complete until the intended GRC module has rendered successfully.
+if(tab===0)document.body.dataset.portalRendered='true';
 // Build a separate four-page printable report so the interactive screen cards are unaffected.
 function printTextInput(el){
  const v=el.tagName==='SELECT'?(el.selectedOptions[0]?.textContent||''):el.value;
@@ -5427,5 +5449,19 @@ async function grcOpen(){try{if(window.showOpenFilePicker){const [h]=await showO
 async function grcLoad(f,h){if(!f)return;try{const j=JSON.parse(await f.text());if(!j.state||Number(j.scope==='single-module'?j.moduleId:j.tab)!==0)throw Error('Not a Ground Relaxation Factor project');const incoming={...defaults,...j.state};delete incoming.assessStrainConvention;if(!('ro' in j.state))incoming.ro=Number(incoming.D)/2;migrateLegacyGrcState(incoming,j.state);const meta=j.projectMeta||((j.tabProjectMeta||{})[0])||{};const clean=Object.fromEntries(projectMetaKeys.map(k=>[k,meta[k]??incoming[k]??defaults[k]]));tabProjectStates[0]={...incoming,...clean};tabProjectMeta[0]=clean;restoreTabWorkspace(0);render();grcHandle=h;grcBaseline=grcPayload();grcStatus();}catch(e){alert('Unable to open: '+e.message);}}
 document.getElementById('file').onchange=async e=>{await grcLoad(e.target.files[0],null);e.target.value='';};
 document.addEventListener('input',()=>queueMicrotask(grcStatus));document.addEventListener('change',()=>queueMicrotask(grcStatus));document.addEventListener('click',()=>queueMicrotask(grcStatus));
-window.addEventListener('load',()=>{requestAnimationFrame(()=>{document.body.classList.remove('portal-initializing');grcStatus();});});
+// DOM readiness is sufficient: embedded figures can continue loading without delaying access to the portal.
+function finishGrcStartup(){
+ const main=document.querySelector('body > main'),toolbar=document.querySelector('header .toolbar'),notice=document.getElementById('portal-startup-notice');
+ try{
+  if(document.body.dataset.portalRendered!=='true')throw new Error('Initial GRC calculation interface did not render.');
+  grcStatus();
+  main?.removeAttribute('inert');main?.setAttribute('aria-busy','false');toolbar?.removeAttribute('inert');
+  document.body.classList.remove('portal-initializing');
+ }catch(error){
+  // Retain the safe loading state rather than briefly displaying a different or incomplete module.
+  if(notice){notice.textContent='The portal could not initialise. Please reopen the HTML file in a JavaScript-enabled browser.';notice.setAttribute('role','alert');}
+  console.error('Ground Relaxation portal startup:',error);
+ }
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',finishGrcStartup,{once:true});else finishGrcStartup();
 </script></body></html>
